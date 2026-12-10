@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { BlogCover } from "@/components/blog-cover"
 import { NewsletterSignup } from "@/components/newsletter-signup"
 import { ArrowRight, Loader2 } from "lucide-react"
 import Image from "next/image"
@@ -31,40 +32,8 @@ export function ArticlesSection() {
         .order('published_at', { ascending: false })
         .limit(3)
 
-      if (data && data.length > 0) {
-        setPosts(data)
-      } else {
-        // Fallback mock data
-        setPosts([
-          { 
-            id: '1', 
-            title: 'The Future of Digital Infrastructure in Bharat', 
-            slug: 'future-digital-infrastructure',
-            excerpt: 'How decentralized technology and local branding are reshaping the way Indian small businesses compete globally.',
-            featured_image: '/images/article-blog-header.png',
-            category: 'Tech Trends',
-            published_at: new Date().toISOString()
-          },
-          { 
-            id: '2', 
-            title: '10 SEO strategies to boost visibility in 2024', 
-            slug: 'seo-strategies-2024',
-            excerpt: 'Mastering the latest algorithm updates and local SEO techniques.',
-            featured_image: '/images/article-font-sizes.png',
-            category: 'SEO Tips',
-            published_at: new Date().toISOString()
-          },
-          { 
-            id: '3', 
-            title: 'How a traditional retail business scaled online', 
-            slug: 'retail-scale-online',
-            excerpt: 'A case study on digital transformation for local vendors.',
-            featured_image: '/images/article-exercises.png',
-            category: 'Case Study',
-            published_at: new Date().toISOString()
-          }
-        ])
-      }
+      // No placeholder articles: if nothing is published (or the fetch fails), the section is hidden.
+      if (data && data.length > 0) setPosts(data)
       setIsLoading(false)
     }
 
@@ -78,6 +47,8 @@ export function ArticlesSection() {
       </div>
     )
   }
+
+  if (posts.length === 0) return null
 
   const mainPost = posts[0]
   const sidePosts = posts.slice(1)
@@ -118,11 +89,12 @@ export function ArticlesSection() {
               <div className="absolute inset-0 bg-black rounded-[2.5rem] translate-x-2 translate-y-2 group-hover:translate-x-3 group-hover:translate-y-3 transition-transform"></div>
               <div className="relative bg-white border-[3px] border-black rounded-[2.5rem] overflow-hidden flex flex-col h-full transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                 <div className="relative aspect-video bg-gray-100 border-b-[3px] border-black overflow-hidden">
-                  <Image
-                    src={mainPost.featured_image || "/images/article-blog-header.png"}
-                    alt={mainPost.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  <BlogCover
+                    title={mainPost.title}
+                    category={mainPost.category}
+                    image={mainPost.featured_image}
+                    showLabel={false}
+                    imageClassName="transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 bg-[#FFE66D] border-2 border-black text-black px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-lg">
                     {mainPost.category}
@@ -159,11 +131,13 @@ export function ArticlesSection() {
                 <div className="absolute inset-0 bg-black rounded-2xl translate-x-1.5 translate-y-1.5 group-hover:translate-x-2.5 group-hover:translate-y-2.5 transition-transform"></div>
                 <div className="relative bg-white border-[3px] border-black rounded-2xl overflow-hidden flex h-full transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
                   <div className="w-1/3 relative bg-gray-100 border-r-[3px] border-black overflow-hidden">
-                    <Image
-                      src={post.featured_image || "/images/article-font-sizes.png"}
-                      alt={post.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    <BlogCover
+                      title={post.title}
+                      category={post.category}
+                      image={post.featured_image}
+                      sizes="(min-width: 1024px) 15vw, 33vw"
+                      showLabel={false}
+                      imageClassName="transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                   <div className="w-2/3 p-6 flex flex-col justify-center">

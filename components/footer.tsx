@@ -3,6 +3,16 @@
 import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { siteConfig, whatsappLink } from "@/lib/site-config"
+
+const solutionLinks = [
+  { label: "Website Development", href: "/services/business-websites" },
+  { label: "Custom Software", href: "/services/custom-software-development" },
+  { label: "AI & Business Automation", href: "/services/business-automation" },
+  { label: "Digital Marketing & SEO", href: "/services/seo-local-search" },
+  { label: "Branding", href: "/services/brand-identity" },
+  { label: "Business Automation System", href: "/packages/business-automation-system" },
+]
 
 const socialLinks = [
   {
@@ -39,7 +49,7 @@ export function Footer() {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 lg:gap-24 mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 lg:gap-16 mb-20">
             {/* Brand Column */}
             <div className="space-y-8">
               <Link href="/" className="flex items-center gap-3 group w-fit">
@@ -55,9 +65,14 @@ export function Footer() {
                 <span className="text-2xl font-black uppercase tracking-tighter text-black">Digital Mitra</span>
               </Link>
               
-              <p className="text-gray-500 font-bold text-sm uppercase tracking-tight leading-tight max-w-sm">
-                Scalable technology solutions built for Bharat's most ambitious businesses. We bridge the gap between tradition and the digital future.
-              </p>
+              <div className="space-y-2 max-w-sm">
+                <p className="text-black font-black text-sm uppercase tracking-tight leading-tight">
+                  {siteConfig.positioning}
+                </p>
+                <p className="text-gray-500 font-bold text-sm leading-snug">
+                  Websites, custom software and intelligent automation for businesses in Kerala and across India.
+                </p>
+              </div>
 
               <div className="flex gap-3">
                 {socialLinks.map(({ href, label, svg }) => (
@@ -79,7 +94,7 @@ export function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-black text-xs uppercase tracking-widest mb-8 text-[#5C82A3]">Platform</h4>
+              <h4 className="font-black text-xs uppercase tracking-widest mb-8 text-[#5C82A3]">Company</h4>
               <ul className="space-y-4 text-black font-black text-[11px] uppercase tracking-tight">
                 <li><Link href="/" className="hover:text-[#5C82A3] transition-colors flex items-center gap-1 group">Home <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all" /></Link></li>
                 <li><Link href="/services" className="hover:text-[#5C82A3] transition-colors flex items-center gap-1 group">Services <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all" /></Link></li>
@@ -91,21 +106,48 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Empty column */}
-            <div></div>
+            {/* Solutions */}
+            <div>
+              <h4 className="font-black text-xs uppercase tracking-widest mb-8 text-[#5C82A3]">Solutions</h4>
+              <ul className="space-y-4 text-black font-black text-[11px] uppercase tracking-tight">
+                {solutionLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="hover:text-[#5C82A3] transition-colors flex items-center gap-1 group">
+                      {link.label} <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {/* Contact */}
             <div>
               <h4 className="font-black text-xs uppercase tracking-widest mb-8 text-[#5C82A3]">Connect</h4>
               <div className="space-y-6">
                 <div className="flex flex-col gap-1">
-                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Email us</span>
-                  <a href="mailto:hello@digitalmitra.com" className="text-black font-black text-[11px] uppercase hover:text-[#5C82A3] transition-colors">hello@digitalmitra.com</a>
+                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Call us</span>
+                  <a href={siteConfig.phoneHref} className="text-black font-black text-[11px] uppercase hover:text-[#5C82A3] transition-colors">{siteConfig.phoneDisplay}</a>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Call us</span>
-                  <a href="tel:+917907935902" className="text-black font-black text-[11px] uppercase hover:text-[#5C82A3] transition-colors">+91 79079 35902</a>
+                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">WhatsApp</span>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-black font-black text-[11px] uppercase hover:text-[#5C82A3] transition-colors">Chat with our team</a>
                 </div>
+                {siteConfig.email && (
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Email us</span>
+                    <a href={`mailto:${siteConfig.email}`} className="text-black font-black text-[11px] hover:text-[#5C82A3] transition-colors break-all">{siteConfig.email}</a>
+                  </div>
+                )}
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Working hours</span>
+                  <span className="text-black font-black text-[11px] uppercase">{siteConfig.workingHours}</span>
+                </div>
+                {siteConfig.officeAddress && (
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Office</span>
+                    <address className="not-italic text-black font-bold text-[11px] leading-snug">{siteConfig.officeAddress}</address>
+                  </div>
+                )}
                 <button 
                   onClick={scrollToTop}
                   className="w-full py-4 border-2 border-black rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-black hover:text-white transition-all flex items-center justify-center gap-2 group"
@@ -120,13 +162,12 @@ export function Footer() {
           {/* Bottom Bar */}
           <div className="pt-12 border-t-2 border-black/5 flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
               <p className="text-[10px] font-black uppercase tracking-widest text-gray-500">
-                All systems operational
+                {siteConfig.tagline}
               </p>
             </div>
             <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-              © 2026 DIGITAL MITRA. BHARAT&apos;S DIGITAL ENGINE.
+              © {new Date().getFullYear()} Digital Mitra. All rights reserved.
             </p>
           </div>
         </div>

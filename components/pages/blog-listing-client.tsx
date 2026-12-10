@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { BlogCover } from "@/components/blog-cover"
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
@@ -49,9 +50,9 @@ export function BlogListingClient({ initialPosts }: { initialPosts: Post[] }) {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] uppercase"
           >
-            Insights for the <br />
+            Insights for <br />
             <span className="text-[#5C82A3] relative">
-              Digital Engine
+              Growing Businesses
               <svg className="absolute -bottom-2 left-0 w-full h-4 text-black opacity-10" viewBox="0 0 100 10" preserveAspectRatio="none">
                 <path d="M0 5 Q 25 0, 50 5 T 100 5" fill="none" stroke="currentColor" strokeWidth="6" />
               </svg>
@@ -62,9 +63,9 @@ export function BlogListingClient({ initialPosts }: { initialPosts: Post[] }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-gray-500 font-bold text-lg uppercase tracking-tight max-w-2xl mx-auto"
+            className="text-gray-600 font-bold text-base md:text-lg max-w-2xl mx-auto leading-snug"
           >
-            Deep dives into technology, strategy, and innovation built for Bharat.
+            Practical guides on websites, digital marketing, software and business automation for businesses in Kerala and across India.
           </motion.p>
         </div>
 
@@ -75,7 +76,8 @@ export function BlogListingClient({ initialPosts }: { initialPosts: Post[] }) {
             <div className="relative bg-white border-[3px] border-black rounded-2xl p-4 flex items-center gap-4">
               <Search className="w-6 h-6 text-gray-400" />
               <input 
-                type="text" 
+                type="search" 
+                aria-label="Search articles"
                 placeholder="Search by title or category..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -103,11 +105,12 @@ export function BlogListingClient({ initialPosts }: { initialPosts: Post[] }) {
                 <div className="relative h-full bg-white border-[4px] border-black rounded-[2rem] overflow-hidden flex flex-col transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1">
                   {/* Featured Image */}
                   <div className="relative aspect-video overflow-hidden border-b-[4px] border-black">
-                    <Image 
-                      src={post.featured_image || "/images/placeholder.svg"} 
-                      alt={post.title} 
-                      fill 
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    <BlogCover
+                      title={post.title}
+                      category={post.category}
+                      image={post.featured_image}
+                      showLabel={false}
+                      imageClassName="group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-4 left-4">
                       <div className="bg-[#FFE66D] border-2 border-black px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">

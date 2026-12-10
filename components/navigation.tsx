@@ -51,16 +51,15 @@ export function Navigation() {
 
   // Update active item based on pathname path
   useEffect(() => {
-    if (pathname === "/services") setActiveItem("services")
-    else if (pathname === "/portfolio") setActiveItem("portfolio")
-    else if (pathname === "/packages") setActiveItem("packages")
+    if (pathname === "/services" || pathname.startsWith("/services/")) setActiveItem("services")
+    else if (pathname === "/portfolio" || pathname.startsWith("/portfolio/")) setActiveItem("portfolio")
+    else if (pathname === "/packages" || pathname.startsWith("/packages/") || pathname === "/launch-plan") setActiveItem("packages")
     else if (pathname === "/blog" || pathname.startsWith("/blog/")) setActiveItem("blog")
-    else if (pathname === "/support") setActiveItem("support")
+    else if (pathname === "/support" || pathname.startsWith("/support/")) setActiveItem("support")
     else if (pathname === "/about") setActiveItem("about")
 
-    else if (pathname === "/") {
-      setActiveItem("home")
-    }
+    else if (pathname === "/") setActiveItem("home")
+    else setActiveItem("") // e.g. /faq or policy pages: no menu item matches
   }, [pathname])
 
   // Update indicator position when activeItem changes
@@ -72,6 +71,8 @@ export function Navigation() {
         width: activeElement.offsetWidth,
         opacity: 1
       })
+    } else {
+      setIndicatorStyle((prev) => ({ ...prev, opacity: 0 }))
     }
   }, [activeItem])
 
@@ -139,9 +140,6 @@ export function Navigation() {
     }
   }
 
-  if (pathname.startsWith("/digitalmitra-dash") || pathname.startsWith("/login")) {
-    return null
-  }
 
   return (
     <motion.div
@@ -233,7 +231,7 @@ export function Navigation() {
               className="hidden md:flex items-center gap-2 mr-0.5 px-5 py-2 bg-[#5C82A3] text-white rounded-lg font-bold text-sm hover:bg-gray-800 transition-colors border-2 border-black  hover:translate-y-0.5 z-20"
             >
               <Mail className="w-4 h-4" />
-              Contact Us
+              Talk to Our Team
             </button>
 
             <MenuIcon toggle={toggleMenu} open={menuOpen} />

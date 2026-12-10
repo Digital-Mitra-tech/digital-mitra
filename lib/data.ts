@@ -1,217 +1,246 @@
 /**
- * Extended, detail-rich schema for package and support plan detail pages.
- * - Use these objects to populate package detail pages, SEO meta, FAQs, timelines, onboarding checklists, testimonials, addons, and technical requirements.
- * - Field names are intentionally explicit so templating is easy.
+ * Packages and plans, as published in the Digital Mitra "Services & Pricing" sheet.
+ * - Package pages, the /packages listing, the homepage, the sitemap, OG images and
+ *   the chat bot all read from here, so prices only need changing in one place.
+ * - Optional fields that are left out are simply not rendered.
  */
 
-export const packageDetails = [
+export type HighlightIcon = "clock" | "users" | "target" | "payment" | "report" | "video"
+
+export interface PackageDetail {
+  slug: string
+  title: string
+  /** One-line "who it is for", shown on cards */
+  tagline: string
+  group: "one-time" | "monthly"
+  price: string
+  /** Short line shown under the price, e.g. "One-time · Ready in 7 days" */
+  priceNote: string
+  isRecurring: boolean
+  popular?: boolean
+  mrp: string
+  shortDescription: string
+  hero: { headline: string; subHeadline: string; ctaPrimary: string; ctaSecondary: string }
+  /** Three short facts shown in the package page hero */
+  highlights: { icon: HighlightIcon; title: string; text: string }[]
+  whatsIncluded: { title: string; detail: string }[]
+  whatsNotIncluded: string[]
+  benefits?: string[]
+  targetAudience?: string[]
+  pricingBreakdown: {
+    lumpsum: { label: string; amount: string }[]
+    optionalAddons: { slug: string; title: string; price: string }[]
+  }
+  paymentOptions?: string[]
+  /** Leave `steps` empty to hide the process section */
+  timeline: { totalDays: string; steps: { dayRange: string; activity: string }[] }
+  onboardingChecklist?: string[]
+  deliveryNotes?: string
+  technicalStack?: Record<string, string>
+  supportSLA?: { includedSLA: string }
+  faqs: { q: string; a: string }[]
+  testimonials: { name: string; city: string; quote: string }[]
+  seoMeta: { title: string; description: string; keywords: string[] }
+  socialShare: { title: string; description: string; image: string }
+  cta: { primary: string; secondary: string; demoAvailable: boolean }
+  refundPolicy?: string
+  terms?: string
+}
+
+export const packageDetails: PackageDetail[] = [
+  // ---------------------------------------------------------------- One-time
   {
-    slug: "launch-plan",
-    title: "The 7-Day Launch Plan",
-    price: "₹12,999",
+    slug: "basic-starter",
+    title: "Basic Starter",
+    tagline: "For small businesses that just need a simple online presence.",
+    group: "one-time",
+    price: "₹9,999",
+    priceNote: "One-time",
     isRecurring: false,
     mrp: "",
-    shortDescription: "A complete 'done-for-you' digital presence package to get your business online, build instant trust, and drive real enquiries in just one week.",
+    shortDescription: "A simple business website, Google Business Profile setup, basic SEO and Instagram & Facebook page setup, with start-up guidance. For small businesses that need a simple online presence.",
     hero: {
-      headline: "Take Your Business Online & Start Getting Customers in 7 Days",
-      subHeadline: "Stop losing potential customers to your competitors. We build your entire digital presence from scratch—fast, professional, and optimized for growth.",
+      headline: "A Simple, Professional Online Presence",
+      subHeadline: "Your website, Google Business Profile and social media pages set up properly, so customers can find you and contact you.",
+      ctaPrimary: "Get Started",
+      ctaSecondary: "Talk on WhatsApp",
+    },
+    highlights: [
+      { icon: "payment", title: "One-Time Fee", text: "50% advance, balance on completion" },
+      { icon: "target", title: "Clear Scope", text: "Written inclusions" },
+      { icon: "users", title: "Guidance", text: "Start-up guidance included" },
+    ],
+    whatsIncluded: [
+      { title: "Simple business website", detail: "A clean website that presents your business, your services and how to contact you." },
+      { title: "Google Business Profile setup", detail: "Your profile set up with your business details, so customers can find you on Google Search and Maps." },
+      { title: "Basic SEO so customers find you", detail: "Essential on-page SEO, so Google understands what you offer and where you are." },
+      { title: "Instagram & Facebook page setup", detail: "Your business pages set up with your details, profile images and contact buttons." },
+      { title: "Start-up guidance", detail: "Practical guidance on using your new online presence to reach and respond to customers." },
+    ],
+    whatsNotIncluded: [
+      "Logo & brand look (included in Complete Starter)",
+      "WhatsApp Business & AI agent setup",
+      "Ad spend",
+      "Monthly maintenance",
+    ],
+    pricingBreakdown: {
+      lumpsum: [{ label: "One-time investment", amount: "₹9,999" }],
+      optionalAddons: [],
+    },
+    timeline: { totalDays: "", steps: [] },
+    faqs: [],
+    testimonials: [],
+    seoMeta: {
+      title: "Basic Starter Website Package | Digital Mitra",
+      description: "Basic Starter, ₹9,999 one-time: a simple business website, Google Business Profile, basic SEO and Instagram & Facebook page setup.",
+      keywords: ["website package Kerala", "small business website", "Google Business Profile setup", "basic SEO"],
+    },
+    socialShare: {
+      title: "Basic Starter | Digital Mitra",
+      description: "A simple online presence for small businesses: website, Google Business Profile and social pages.",
+      image: "/api/og?slug=basic-starter",
+    },
+    cta: { primary: "Get Started", secondary: "Talk on WhatsApp", demoAvailable: false },
+  },
+  {
+    slug: "launch-plan",
+    title: "Complete Starter",
+    tagline: "Our 7-Day Launch Plan: launch with a strong brand.",
+    group: "one-time",
+    price: "₹12,999",
+    priceNote: "One-time · Ready in 7 days",
+    isRecurring: false,
+    mrp: "",
+    shortDescription: "Our 7-Day Launch Plan: a professional website, Google Business Profile with basic SEO, WhatsApp Business with AI agent training, Instagram & Facebook pages, your logo and brand look, and ready-to-post launch content. Delivered in 7 working days.",
+    hero: {
+      headline: "Get Your Business Online in 7 Days",
+      subHeadline: "Website, Google Business Profile, WhatsApp Business, social media pages and your brand look, built and set up for you in 7 working days.",
       ctaPrimary: "Book Your Launch Slot",
       ctaSecondary: "Chat with Us on WhatsApp",
     },
+    highlights: [
+      { icon: "clock", title: "Ready in 7 Days", text: "From receipt of your details" },
+      { icon: "payment", title: "50% Advance", text: "Balance on completion" },
+      { icon: "target", title: "Clear Scope", text: "Written inclusions" },
+    ],
     whatsIncluded: [
-      { title: "High-Converting Professional Website", detail: "Mobile-first, lightning fast, with integrated Click-to-WhatsApp and basic SEO foundation." },
-      { title: "Google Business Profile Domination", detail: "Complete setup, verification, and local SEO optimization so you rank on Google Maps and Search." },
-      { title: "Automated WhatsApp Business Machine", detail: "Professional setup with auto-replies, away messages, and a digital product catalogue (up to 10 items)." },
-      { title: "Optimized Social Media Engine", detail: "Fully branded Facebook & Instagram profile setup with optimized bios and contact buttons." },
-      { title: "Premium Brand Identity & Logo Design", detail: "A custom logo (with 2 revision rounds) and cohesive branding across all platforms." },
-      { title: "Launch-Ready Content Pack", detail: "5 professionally designed social media posts with engaging captions ready to publish immediately." },
-      { title: "Premium Domain Registration", detail: "Free .com or .in domain included for the 1st year." }
+      { title: "Professional business website", detail: "A mobile-friendly website with Click-to-WhatsApp and a basic SEO foundation." },
+      { title: "Google Business Profile + basic SEO", detail: "Profile setup and verification, with basic local SEO so customers can find you on Google Search and Maps." },
+      { title: "WhatsApp Business setup & AI agent training", detail: "WhatsApp Business with auto-replies, away messages and a product catalogue (up to 10 items), plus AI agent training on your products and services." },
+      { title: "Instagram & Facebook page setup", detail: "Branded Facebook and Instagram profiles with clear bios and contact buttons." },
+      { title: "Logo & brand look", detail: "A custom logo (with 2 revision rounds) and a consistent brand look across all your platforms." },
+      { title: "Ready-to-post launch content", detail: "5 designed social media posts with captions, ready to publish." },
+      { title: "Domain for the first year", detail: "A .com or .in domain included for the first year." },
     ],
     whatsNotIncluded: [
       "Ongoing ad spend",
       "Monthly maintenance",
-      "Advanced CRM"
+      "Advanced CRM",
     ],
     benefits: [
-      "Launch quickly in just 7 working days",
-      "Look like a million bucks (without spending it)",
-      "Automated lead capture system in place"
+      "Launch in 7 working days",
+      "A professional, consistent first impression on every platform",
+      "Enquiries reach you on WhatsApp from day one",
     ],
     targetAudience: [
       "New Businesses & Startups",
       "Local Service Providers (Plumbers, Salons, etc.)",
       "Retail Shops & Restaurants",
-      "Clinics & Consultants"
+      "Clinics & Consultants",
     ],
     pricingBreakdown: {
-      lumpsum: [
-        { label: "One-time investment", amount: "₹12,999" }
-      ],
-      optionalAddons: []
+      lumpsum: [{ label: "One-time investment", amount: "₹12,999" }],
+      optionalAddons: [],
     },
     paymentOptions: ["UPI", "Netbanking", "Card"],
     timeline: {
       totalDays: "7",
       steps: [
-        { dayRange: "Day 1-2", activity: "Brand Discovery: Finalize logo, brand identity, and gather business details." },
-        { dayRange: "Day 3-4", activity: "Design & Development: Build the high-converting website and create social media creatives." },
-        { dayRange: "Day 5", activity: "Systems Integration: Setup WhatsApp Business, auto-replies, and digital catalogue." },
-        { dayRange: "Day 6", activity: "Profile Optimization: Google Business Profile setup, verification, and Social Media branding." },
-        { dayRange: "Day 7", activity: "Final Handover & Launch: You are officially open for business online!" }
-      ]
+        { dayRange: "Day 1-2", activity: "Brand Discovery: Finalise your logo and brand look, and gather business details." },
+        { dayRange: "Day 3-4", activity: "Design & Development: Build the website and create your launch posts." },
+        { dayRange: "Day 5", activity: "WhatsApp Setup: WhatsApp Business, auto-replies, catalogue and AI agent training." },
+        { dayRange: "Day 6", activity: "Profile Setup: Google Business Profile setup and verification, and social media branding." },
+        { dayRange: "Day 7", activity: "Handover & Launch: You are open for business online." },
+      ],
     },
     onboardingChecklist: [
       "Basic business information & contact details",
       "Preferred domain name",
       "List of up to 10 products/services for WhatsApp",
-      "Any existing images/logos"
+      "Any existing images/logos",
     ],
-    deliveryNotes: "Delivered fully within 7 working days upon receipt of onboarding details.",
+    deliveryNotes: "Delivered within 7 working days of receiving your onboarding details.",
     technicalStack: {
       cms: "Modern, high-speed web stack",
-      hosting: "Included for 1st year"
+      hosting: "Included for 1st year",
     },
     supportSLA: {
-      includedSLA: "Basic support during the 7-day setup phase"
+      includedSLA: "Basic support during the 7-day setup phase",
     },
-    faqs: [] as { q: string; a: string }[],
-    testimonials: [] as { name: string; city: string; quote: string }[],
+    faqs: [],
+    testimonials: [],
     seoMeta: {
-      title: "7-Day Launch Plan | Get Your Business Online | Digital Mitra",
-      description: "Get your business online in 7 days with our complete Launch Plan. Includes website, logo, Google Business Profile, and WhatsApp automation.",
-      keywords: ["launch plan", "website setup", "business online", "digital presence package"]
+      title: "Complete Starter: 7-Day Launch Plan | Digital Mitra",
+      description: "Complete Starter, ₹12,999 one-time: website, Google Business Profile, WhatsApp Business with AI agent training, social pages, logo and launch content in 7 days.",
+      keywords: ["launch plan", "7-day launch plan", "website setup", "business online", "digital presence package"],
     },
     socialShare: {
-      title: "The 7-Day Launch Plan | Digital Mitra",
-      description: "Stop losing customers to your competitors. Get your business online in 7 days.",
-      image: "/api/og?slug=launch-plan"
+      title: "Complete Starter: The 7-Day Launch Plan | Digital Mitra",
+      description: "Get your business online in 7 days, with a strong brand from day one.",
+      image: "/api/og?slug=launch-plan",
     },
     cta: { primary: "Launch Now", secondary: "Schedule a Call", demoAvailable: false },
     refundPolicy: "Standard refund policy.",
-    terms: "Standard T&Cs apply."
-  },
-  {
-    slug: "monthly-growth-plan",
-    title: "Monthly Growth Plan",
-    price: "₹14,999/mo",
-    isRecurring: true,
-    mrp: "",
-    shortDescription: "Meta Ads Upsell: ₹6,000/month management fee (Client ad budget separate).",
-    hero: {
-      headline: "Consistent growth with monthly content and updates",
-      subHeadline: "Website updates, 12 content pieces/month, WhatsApp lead system, and more.",
-      ctaPrimary: "Get Growth Plan",
-      ctaSecondary: "Compare Plans",
-    },
-    whatsIncluded: [
-      { title: "Website updates", detail: "Regular maintenance and updates." },
-      { title: "12 content pieces/month", detail: "Social media and blog content." },
-      { title: "Monthly content calendar", detail: "Planned content strategy." },
-      { title: "WhatsApp lead system", detail: "Lead capture and management." },
-      { title: "Monthly performance report", detail: "Analytics and insights." },
-      { title: "Strategy review call", detail: "Monthly consultation." },
-      { title: "Meta Ads Upsell", detail: "₹6,000/month management fee (Ad budget separate)." }
-    ],
-    whatsNotIncluded: [
-      "Client ad budget",
-      "Major website redesigns"
-    ],
-    benefits: [
-      "Consistent online presence",
-      "Lead generation",
-      "Strategic growth"
-    ],
-    targetAudience: [
-      "Growing businesses",
-      "Service providers"
-    ],
-    pricingBreakdown: {
-      lumpsum: [
-        { label: "Monthly fee", amount: "₹14,999/month" }
-      ],
-      optionalAddons: [
-        { slug: "meta-ads", title: "Meta Ads Management", price: "₹6,000/month" }
-      ]
-    },
-    paymentOptions: ["Card", "UPI"],
-    timeline: {
-      totalDays: "Monthly",
-      steps: [
-        { dayRange: "Week 1", activity: "Strategy & Planning: Monthly content calendar and strategy review call" },
-        { dayRange: "Week 2", activity: "Content Production: Creation of 12 content pieces and website updates" },
-        { dayRange: "Week 3", activity: "Campaign Execution: WhatsApp lead system monitoring and ad management" },
-        { dayRange: "Week 4", activity: "Review & Reporting: Monthly performance report and optimization" }
-      ]
-    },
-    onboardingChecklist: [
-      "Access to social accounts",
-      "Brand assets",
-      "Goals and KPIs"
-    ],
-    deliveryNotes: "Ongoing monthly service.",
-    technicalStack: {
-      cms: "Existing website",
-      analytics: "Google Analytics & Meta Pixel"
-    },
-    supportSLA: {
-      includedSLA: "Priority email and WhatsApp support"
-    },
-    faqs: [] as { q: string; a: string }[],
-    testimonials: [] as { name: string; city: string; quote: string }[],
-    seoMeta: {
-      title: "Monthly Growth Plan | Digital Mitra",
-      description: "Consistent growth with monthly content, website updates, and lead systems.",
-      keywords: ["monthly growth", "digital marketing"]
-    },
-    socialShare: {
-      title: "Monthly Growth Plan | Digital Mitra",
-      description: "Consistent growth for your business.",
-      image: "/api/og?slug=monthly-growth-plan"
-    },
-    cta: { primary: "Subscribe", secondary: "Talk to Sales", demoAvailable: false },
-    refundPolicy: "Cancel anytime.",
-    terms: "Monthly billing."
+    terms: "Standard T&Cs apply.",
   },
   {
     slug: "business-automation-system",
     title: "Business Automation System",
+    tagline: "For growing businesses that want less manual work.",
+    group: "one-time",
     price: "₹49,999 setup",
+    priceNote: "+ ₹9,999/month maintenance",
     isRecurring: true,
     mrp: "",
-    shortDescription: "Plus ₹9,999/month maintenance. Advanced multi-page website, WhatsApp automation, CRM, and more.",
+    shortDescription: "Plus ₹9,999/month maintenance & support. One connected system for your website, WhatsApp communication, customer management and lead tracking, with staff training and priority support.",
     hero: {
-      headline: "Complete business automation",
-      subHeadline: "Advanced multi-page website, WhatsApp automation, CRM setup, and lead dashboard.",
-      ctaPrimary: "Get Automation System",
-      ctaSecondary: "Speak to an Expert",
+      headline: "Turn Your Business Into a Smarter, Connected System",
+      subHeadline: "Your website, WhatsApp automation, CRM and lead dashboard working together as one integrated solution, so no enquiry is missed and every follow-up happens on time.",
+      ctaPrimary: "Request a Personalised Demo",
+      ctaSecondary: "Speak to Our Team",
     },
+    highlights: [
+      { icon: "clock", title: "14–21 Days", text: "Typical setup time" },
+      { icon: "users", title: "Staff Training", text: "Your team onboarded" },
+      { icon: "target", title: "Clear Scope", text: "Written inclusions" },
+    ],
     whatsIncluded: [
-      { title: "Advanced multi-page website", detail: "Custom, fully-featured website." },
-      { title: "WhatsApp automation", detail: "Automated workflows and replies." },
-      { title: "CRM setup", detail: "Customer relationship management." },
-      { title: "Lead dashboard", detail: "Track and manage leads effectively." },
+      { title: "Advanced multi-page website", detail: "A multi-page website for your services, with enquiries flowing into your CRM." },
+      { title: "WhatsApp automation", detail: "Automated replies and follow-up workflows on WhatsApp." },
+      { title: "CRM to track every customer", detail: "Every customer and enquiry recorded in one place." },
+      { title: "Lead dashboard", detail: "See every lead and its status at a glance." },
       { title: "Staff training", detail: "Training for your team to use the system." },
-      { title: "Priority support", detail: "Dedicated support channel." }
+      { title: "Priority support", detail: "A dedicated support channel for your business." },
     ],
     whatsNotIncluded: [
       "Ad spend",
-      "Custom software development outside scope"
+      "Custom software development outside scope",
     ],
     benefits: [
-      "Streamlined operations",
-      "Automated lead management",
-      "Scalable system"
+      "Every enquiry captured and tracked in one place",
+      "Automated responses and follow-ups on WhatsApp",
+      "A system your team is trained to use, with ongoing support",
     ],
     targetAudience: [
       "Established businesses",
-      "Enterprises"
+      "Enterprises",
     ],
     pricingBreakdown: {
       lumpsum: [
         { label: "Setup fee", amount: "₹49,999" },
-        { label: "Maintenance", amount: "₹9,999/month" }
+        { label: "Maintenance", amount: "₹9,999/month" },
       ],
-      optionalAddons: []
+      optionalAddons: [],
     },
     paymentOptions: ["Card", "Bank Transfer"],
     timeline: {
@@ -221,40 +250,234 @@ export const packageDetails = [
         { dayRange: "Phase 2", activity: "Core Development: Building website and WhatsApp automation flows" },
         { dayRange: "Phase 3", activity: "CRM & Dashboard Setup: Lead dashboard integration and data sync" },
         { dayRange: "Phase 4", activity: "Training & Support: Staff training sessions and priority support setup" },
-        { dayRange: "Phase 5", activity: "Final Testing & Go-Live: Quality assurance and system deployment" }
-      ]
+        { dayRange: "Phase 5", activity: "Final Testing & Go-Live: Quality assurance and system deployment" },
+      ],
     },
     onboardingChecklist: [
       "Business processes documentation",
       "Team access",
-      "Integration requirements"
+      "Integration requirements",
     ],
     deliveryNotes: "Requires active client involvement for setup.",
     technicalStack: {
       cms: "Advanced CMS",
       crm: "Integrated CRM",
-      automation: "WhatsApp API & Zapier/Make"
+      automation: "WhatsApp API & Zapier/Make",
     },
     supportSLA: {
-      includedSLA: "Priority support with dedicated manager"
+      includedSLA: "Priority support with dedicated manager",
     },
-    faqs: [] as { q: string; a: string }[],
-    testimonials: [] as { name: string; city: string; quote: string }[],
+    faqs: [],
+    testimonials: [],
     seoMeta: {
       title: "Business Automation System | Digital Mitra",
-      description: "Advanced multi-page website, WhatsApp automation, CRM setup, and lead dashboard.",
-      keywords: ["business automation", "CRM setup"]
+      description: "Business automation solution for growing businesses: advanced website, WhatsApp AI automation, CRM and lead dashboard. ₹49,999 setup + ₹9,999/month.",
+      keywords: ["business automation solutions", "WhatsApp AI automation", "CRM setup Kerala", "lead management system"],
     },
     socialShare: {
       title: "Business Automation System | Digital Mitra",
-      description: "Complete business automation for your company.",
-      image: "/api/og?slug=business-automation-system"
+      description: "Website, WhatsApp automation, CRM and lead tracking in one connected system.",
+      image: "/api/og?slug=business-automation-system",
     },
     cta: { primary: "Start Automation", secondary: "Book a Strategy Call", demoAvailable: true },
     refundPolicy: "Case-by-case basis.",
-    terms: "Setup fee is non-refundable after work begins."
-  }
-];
+    terms: "Setup fee is non-refundable after work begins.",
+  },
+
+  // ---------------------------------------------------------------- Monthly
+  {
+    slug: "monthly-growth-plan",
+    title: "Business Growth Plan",
+    tagline: "For businesses that want more customers from Google and social media, every month.",
+    group: "monthly",
+    price: "₹14,999/mo",
+    priceNote: "Monthly",
+    isRecurring: true,
+    popular: true,
+    mrp: "",
+    shortDescription: "Monthly SEO updates, Google Business Profile updates, social media management and website updates, with a performance report and strategy call every month. Optional Meta Ads management at ₹6,000/month (ad budget separate).",
+    hero: {
+      headline: "Stay Visible on Google and Social Media, Every Month",
+      subHeadline: "SEO updates, Google Business Profile updates, social media management and website updates, with a monthly performance report and strategy call.",
+      ctaPrimary: "Get Growth Plan",
+      ctaSecondary: "Compare Plans",
+    },
+    highlights: [
+      { icon: "report", title: "Monthly Report", text: "See how you are performing" },
+      { icon: "users", title: "Strategy Call", text: "Every month" },
+      { icon: "target", title: "Clear Scope", text: "Written inclusions" },
+    ],
+    whatsIncluded: [
+      { title: "Monthly SEO updates", detail: "Ongoing on-page SEO updates to keep your website visible on Google." },
+      { title: "Google Profile updates", detail: "Regular updates to your Google Business Profile: posts, photos and business details." },
+      { title: "Social media management", detail: "Planning and posting on your business social media pages." },
+      { title: "Website updates", detail: "Regular content updates and maintenance for your website." },
+      { title: "Performance report", detail: "A monthly report on how your website, Google profile and social media are performing." },
+      { title: "Strategy help & call", detail: "A monthly call to review results and plan the next steps." },
+    ],
+    whatsNotIncluded: [
+      "Ad budget",
+      "Major website redesigns",
+    ],
+    pricingBreakdown: {
+      lumpsum: [{ label: "Monthly fee", amount: "₹14,999/month" }],
+      optionalAddons: [
+        { slug: "meta-ads", title: "Meta Ads Management (ad budget separate)", price: "₹6,000/month" },
+      ],
+    },
+    paymentOptions: ["Card", "UPI"],
+    timeline: {
+      totalDays: "Monthly",
+      steps: [
+        { dayRange: "Week 1", activity: "Strategy & Planning: Strategy call and the plan for the month's SEO, Google Profile and social media work" },
+        { dayRange: "Week 2", activity: "Updates: Website updates and Google Business Profile updates" },
+        { dayRange: "Week 3", activity: "SEO & Social Media: Monthly SEO updates and ongoing social media management" },
+        { dayRange: "Week 4", activity: "Review & Reporting: Monthly performance report and next month's priorities" },
+      ],
+    },
+    onboardingChecklist: [
+      "Access to social accounts",
+      "Brand assets",
+      "Goals and KPIs",
+    ],
+    deliveryNotes: "Ongoing monthly service.",
+    technicalStack: {
+      cms: "Existing website",
+      analytics: "Google Analytics & Meta Pixel",
+    },
+    supportSLA: {
+      includedSLA: "Priority email and WhatsApp support",
+    },
+    faqs: [],
+    testimonials: [],
+    seoMeta: {
+      title: "Business Growth Plan: Monthly SEO & Social | Digital Mitra",
+      description: "Business Growth Plan, ₹14,999/month: SEO updates, Google Profile updates, social media management, website updates and a monthly report.",
+      keywords: ["monthly growth plan", "monthly SEO Kerala", "social media management Kerala", "digital marketing"],
+    },
+    socialShare: {
+      title: "Business Growth Plan | Digital Mitra",
+      description: "More customers from Google and social media, every month.",
+      image: "/api/og?slug=monthly-growth-plan",
+    },
+    cta: { primary: "Subscribe", secondary: "Talk to Sales", demoAvailable: false },
+    refundPolicy: "Cancel anytime.",
+    terms: "Monthly billing.",
+  },
+  {
+    slug: "personal-branding-plan",
+    title: "Personal Branding Plan",
+    tagline: "For owners, doctors, coaches and professionals who want to be the face of their brand.",
+    group: "monthly",
+    price: "From ₹30,000/mo",
+    priceNote: "Monthly · Done-for-you content",
+    isRecurring: true,
+    mrp: "",
+    shortDescription: "Done-for-you content for owners, doctors, coaches and professionals: 20+ reels every month, content planning, scripts and hooks, professional shooting, editing and captions, profile optimisation, Instagram handling and a monthly growth report.",
+    hero: {
+      headline: "Become the Face of Your Brand",
+      subHeadline: "Done-for-you content: planning, scripts, professional shooting, editing and Instagram handling, with 20+ reels every month.",
+      ctaPrimary: "Discuss Personal Branding",
+      ctaSecondary: "Talk on WhatsApp",
+    },
+    highlights: [
+      { icon: "video", title: "20+ Reels", text: "Every month" },
+      { icon: "users", title: "Done for You", text: "Scripts, shoots & editing" },
+      { icon: "report", title: "Growth Report", text: "Every month" },
+    ],
+    whatsIncluded: [
+      { title: "20+ reels every month", detail: "At least 20 short-form reels produced for you every month." },
+      { title: "Content planning", detail: "A monthly content plan built around your expertise and your audience." },
+      { title: "Scripts & hooks", detail: "Scripts and opening hooks written for your reels." },
+      { title: "Professional shooting", detail: "Professional video shoots for your content." },
+      { title: "Editing & captions", detail: "Every reel edited, with captions added." },
+      { title: "Profile optimisation", detail: "Your Instagram profile optimised so visitors understand who you are and how to reach you." },
+      { title: "Instagram handling", detail: "Posting and day-to-day handling of your Instagram account." },
+      { title: "Monthly growth report", detail: "A monthly report on how your profile and content are growing." },
+    ],
+    whatsNotIncluded: [
+      "Ad budget",
+    ],
+    pricingBreakdown: {
+      lumpsum: [{ label: "Monthly fee", amount: "From ₹30,000/month" }],
+      optionalAddons: [],
+    },
+    timeline: { totalDays: "Monthly", steps: [] },
+    faqs: [],
+    testimonials: [],
+    seoMeta: {
+      title: "Personal Branding Plan for Professionals | Digital Mitra",
+      description: "Personal Branding Plan from ₹30,000/month: 20+ reels a month, scripts, professional shooting, editing and Instagram handling, done for you.",
+      keywords: ["personal branding Kerala", "personal branding for doctors", "Instagram reels agency Kerala", "done-for-you content"],
+    },
+    socialShare: {
+      title: "Personal Branding Plan | Digital Mitra",
+      description: "Done-for-you content for owners, doctors, coaches and professionals.",
+      image: "/api/og?slug=personal-branding-plan",
+    },
+    cta: { primary: "Discuss Personal Branding", secondary: "Talk on WhatsApp", demoAvailable: false },
+  },
+]
+
+/** Individual services, priced separately (from the Services & Pricing sheet). */
+export const individualServices = [
+  {
+    name: "SEO + Google Business Profile",
+    description: "Get found on Google Search and Maps: profile setup, photos, details and basic SEO.",
+    price: "₹5,000",
+    billing: "One-time",
+    href: "/services/seo-local-search",
+  },
+  {
+    name: "WhatsApp AI Agent",
+    description: "AI answers customer enquiries for you, trained on your products, services and prices. Understands Malayalam, English and voice messages.",
+    price: "₹4,999",
+    billing: "One-time · no monthly fee from us",
+    href: "#whatsapp-ai",
+  },
+  {
+    name: "Advanced WhatsApp AI",
+    description: "Our most capable AI assistant: more natural, human-like conversations and smarter handling of customer chats.",
+    price: "₹3,999",
+    billing: "Per month + ₹4,999 one-time setup",
+    href: "#whatsapp-ai",
+  },
+  {
+    name: "Meta Ads Management",
+    description: "We plan and run your Facebook & Instagram ads. Ad budget is paid separately by you.",
+    price: "₹6,000",
+    billing: "Per month",
+    href: "/services/seo-local-search",
+  },
+  {
+    name: "E-commerce Website",
+    description: "Your own online store to sell products.",
+    price: "From ₹10,000",
+    billing: "Based on needs",
+    href: "/services/business-websites",
+  },
+  {
+    name: "CRM, ERP & Billing Software",
+    description: "Software built around how your business works: customers, stock, billing and staff.",
+    price: "From ₹10,000",
+    billing: "Based on needs",
+    href: "/services/custom-software-development",
+  },
+]
+
+/** Splits "From ₹30,000/mo" into { prefix: "From", amount: "₹30,000", suffix: "/mo" } for display. */
+export function splitPrice(price: string) {
+  const m = price.match(/^(.*?)(₹[\d,]+)(.*)$/)
+  if (!m) return { prefix: "", amount: price, suffix: "" }
+  return { prefix: m[1].trim(), amount: m[2], suffix: m[3].trim() }
+}
+
+/** Commercial terms that apply to every package (from the Services & Pricing sheet). */
+export const pricingTerms = {
+  payment: "50% advance, balance on completion.",
+  startingPrices: "Prices shown are starting prices. Your final quote is confirmed after a short call about your requirements.",
+  gst: "GST extra.",
+}
 
 
 
@@ -280,7 +503,7 @@ export const supportPlanDetails = [
     sla: {
       responseTime: "48–72 hours",
       criticalIssueHandling: "Escalation possible with upgrade to Care+ or Pro",
-      supportHours: "Mon–Sat 9:30–18:30 IST"
+      supportHours: "Mon–Sat, 11 AM–7 PM IST"
     },
     onboarding: [
       "Access to hosting & CMS",
@@ -439,12 +662,19 @@ export const packages = packageDetails.map(p => ({
   slug: p.slug,
   title: p.title,
   price: p.price,
+  priceNote: p.priceNote,
+  tagline: p.tagline,
   description: p.shortDescription,
   features: p.whatsIncluded.slice(0, 6).map(f => f.title),
-  image: `/images/${p.slug}.png`,
-  popular: p.slug === "monthly-growth-plan",
+  popular: Boolean(p.popular),
   longDescription: p.shortDescription
 }));
+
+/** Packages featured on the homepage, in display order. The full range is on /packages. */
+export const homepagePackageSlugs = ["launch-plan", "monthly-growth-plan", "business-automation-system"]
+export const homepagePackages = homepagePackageSlugs
+  .map((slug) => packages.find((p) => p.slug === slug))
+  .filter((p): p is (typeof packages)[number] => Boolean(p))
 
 export const supportPlans = supportPlanDetails.map(sp => ({
   slug: sp.slug,

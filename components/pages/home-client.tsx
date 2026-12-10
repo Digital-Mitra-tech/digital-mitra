@@ -1,31 +1,28 @@
 "use client";
-import { Navigation } from "@/components/navigation";
 import { HeroSection } from "@/components/hero-section";
-import { LogoMarquee } from "@/components/logo-marquee";
-import { ServicesSection } from "@/components/services-section";
 import { AboutSection } from "@/components/about-section";
+import { SolutionsSection } from "@/components/solutions-section";
+import { AutomationSection } from "@/components/automation-section";
+import { IndustriesSection } from "@/components/industries-section";
 import { PortfolioSection } from "@/components/portfolio-section";
-import { ExperienceSection } from "@/components/experience-section";
+import { ServicesSection } from "@/components/services-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
+import { FaqSection } from "@/components/faq-section";
 import { ArticlesSection } from "@/components/articles-section";
 import { Footer } from "@/components/footer";
-import { SupportSection } from "@/components/support-section";
-import { FaqSection } from "@/components/faq-section";
 
 export function HomeClient() {
-
     return (
         <main className="min-h-screen bg-[#FFFFFF]">
-
             <HeroSection />
-            {/* <LogoMarquee /> */}
-            <ServicesSection />
-            {/* <SupportSection /> */}
-            {/* <SupportSection /> */}
             <AboutSection />
-            {/* <PortfolioSection /> */}
-            {/* <ExperienceSection /> */}
-
+            <SolutionsSection />
+            <AutomationSection />
+            <IndustriesSection />
+            <PortfolioSection />
+            {/* Packages & pricing (section id="packages") */}
+            <ServicesSection />
+            {/* Renders only when genuine, approved testimonials exist in lib/testimonials.ts */}
             <TestimonialsSection />
             <FaqSection />
             <ArticlesSection />

@@ -9,8 +9,8 @@ export async function GET(request: Request) {
     const type = searchParams.get('type') || 'package'; // package or support
 
     // Default values
-    let title = 'Digital Mitra';
-    let description = 'Building the Digital Future';
+    let title = (searchParams.get('title') || 'Digital Mitra').slice(0, 90);
+    let description = (searchParams.get('subtitle') || 'Technology That Moves Your Business Forward.').slice(0, 160);
     let highlight = 'Digital Services';
 
     // Lookup data if slug is provided

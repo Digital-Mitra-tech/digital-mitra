@@ -89,7 +89,7 @@ export function ServicesListingClient() {
                                 transition={{ delay: 0.2 }}
                                 className="text-lg md:text-xl text-gray-700 font-bold max-w-2xl mx-auto leading-tight"
                             >
-                                Empowering Indian entrepreneurs with world-class technology, branding, and automation.
+                                Websites, custom software, intelligent automation and digital marketing, built around how your business works.
                             </motion.p>
                         </div>
                     </div>
@@ -166,7 +166,7 @@ export function ServicesListingClient() {
                                         <span className="bg-black text-[#FFE66D] px-3 py-1 inline-block">SOLUTION?</span>
                                     </h2>
                                     <p className="text-lg md:text-xl text-black font-bold opacity-80 mb-0">
-                                        We specialize in high-end digital infrastructure tailored specifically for the Indian market.
+                                        Custom CRM, ERP, billing, inventory and automation systems designed around your workflows.
                                     </p>
                                 </div>
                                 
@@ -176,9 +176,9 @@ export function ServicesListingClient() {
                                         className="bg-black text-white hover:bg-black rounded-[1.2rem] px-10 py-8 text-xl font-black shadow-[6px_6px_0px_0px_rgba(255,255,255,0.3)] hover:translate-y-1 hover:shadow-none transition-all h-auto w-full md:w-auto border-[3px] border-black flex items-center justify-center appearance-none cursor-pointer"
                                     >
                                         <Mail className="w-6 h-6 mr-3" />
-                                        LET&apos;S TALK
+                                        DISCUSS YOUR PROJECT
                                     </button>
-                                    <p className="text-center font-black text-[10px] uppercase tracking-widest opacity-50">Response in &lt; 24 hours</p>
+                                    <p className="text-center font-black text-[10px] uppercase tracking-widest opacity-50">Mon–Sat, 11 AM–7 PM</p>
                                 </div>
                             </div>
                         </div>

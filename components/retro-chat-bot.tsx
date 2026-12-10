@@ -5,8 +5,8 @@ import { MessageSquare, X, Send, User, Bot } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { packageDetails, supportPlanDetails } from "@/lib/data"
+import { whatsappAiPlans } from "@/lib/whatsapp-ai-plans"
 import { AnimatePresence, motion } from "framer-motion"
-import { usePathname } from "next/navigation"
 
 type Message = {
     id: string
@@ -39,16 +39,25 @@ export function RetroChatBot() {
     const generateResponse = (query: string): string => {
         const q = query.toLowerCase()
 
+        const aiPrices = whatsappAiPlans
+            .map((p) => `- ${p.name}: ${p.pricePrefix ? `${p.pricePrefix} ` : ""}${p.price}${p.priceSuffix ? (p.priceSuffix.startsWith("/") ? p.priceSuffix : ` ${p.priceSuffix}`) : ""} (${p.priceNote})`)
+            .join("\n")
+
+        // WhatsApp AI Match
+        if (q.includes("whatsapp") || /\bai\b/.test(q)) {
+            return `WHATSAPP AI PLANS:\n${aiPrices}\n\nASK FOR A FREE DEMO. GST EXTRA.`
+        }
+
         // Pricing Match
         if (q.includes("price") || q.includes("cost") || q.includes("how much")) {
             const prices = packageDetails.map((p) => `- ${p.title}: ${p.price}`).join("\n")
-            return `HERE IS OUR PRICING SHEET:\n${prices}\n\nASK ABOUT A SPECIFIC PLAN FOR MORE INFO.`
+            return `HERE IS OUR PRICING SHEET:\n${prices}\n\nWHATSAPP AI:\n${aiPrices}\n\nSTARTING PRICES. GST EXTRA. 50% ADVANCE, BALANCE ON COMPLETION.`
         }
 
         // Specific Package Matching
-        const foundPackage = packageDetails.find(
-            (p) => q.includes(p.slug) || q.includes(p.title.toLowerCase()) || (q.includes("starter") && p.slug.includes("starter")) || (q.includes("booster") && p.slug.includes("booster")) || (q.includes("max") && p.slug.includes("max"))
-        )
+        const foundPackage =
+            packageDetails.find((p) => q.includes(p.slug) || q.includes(p.title.toLowerCase())) ||
+            packageDetails.find((p) => q.includes("starter") && p.slug.includes("starter"))
 
         if (foundPackage) {
             return `FOUND: ${foundPackage.title.toUpperCase()}\nCOST: ${foundPackage.price}\n\n${foundPackage.shortDescription.toUpperCase()}\n\nTYPE 'BUY ${foundPackage.title.split(' ')[0].toUpperCase()}' TO PROCEED.`
@@ -65,7 +74,7 @@ export function RetroChatBot() {
             return "GREETINGS. STATE YOUR INQUIRY."
         }
 
-        return "ERROR: QUERY NOT RECOGNIZED. TRY 'PRICING', 'STARTER', 'BOOSTER', OR 'SUPPORT'."
+        return "ERROR: QUERY NOT RECOGNIZED. TRY 'PRICING', 'STARTER', 'WHATSAPP AI', OR 'SUPPORT'."
     }
 
     const handleSend = () => {
@@ -100,11 +109,7 @@ export function RetroChatBot() {
         }
     }
 
-    const pathname = usePathname()
 
-    if (pathname.startsWith("/digitalmitra-dash") || pathname.startsWith("/login")) {
-        return null
-    }
 
     return (
         <div className="fixed bottom-6 right-6 z-50 font-mono">
@@ -175,6 +180,8 @@ export function RetroChatBot() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? "Close chat" : "Open chat"}
+                aria-expanded={isOpen}
                 className="ml-auto w-14 h-14 bg-[#5C82A3] text-white border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center rounded-full hover:bg-[#4a6b8a] transition-colors"
             >
                 {isOpen ? <X className="w-6 h-6 stroke-[3px]" /> : <MessageSquare className="w-6 h-6 stroke-[3px]" />}

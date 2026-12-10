@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { BlogCover } from "@/components/blog-cover"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Calendar, ArrowLeft, Share2, User, ArrowRight } from "lucide-react"
@@ -88,13 +89,7 @@ export function BlogDetailClient({ post, relatedPosts = [] }: { post: Post; rela
           <div className="relative aspect-video mb-20 group">
             <div className="absolute inset-0 bg-black rounded-[3rem] translate-x-3 translate-y-3"></div>
             <div className="relative h-full border-[6px] border-black rounded-[3rem] overflow-hidden">
-              <Image 
-                src={post.featured_image || "/images/placeholder.svg"} 
-                alt={post.title} 
-                fill 
-                className="object-cover"
-                priority
-              />
+              <BlogCover title={post.title} category={post.category} image={post.featured_image} priority sizes="100vw" />
             </div>
           </div>
 
@@ -171,11 +166,12 @@ export function BlogDetailClient({ post, relatedPosts = [] }: { post: Post; rela
                       className="relative flex flex-col bg-[#F5F5F5] border-[3px] border-black rounded-[2rem] overflow-hidden group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform h-full"
                     >
                       <div className="relative aspect-video overflow-hidden border-b-[3px] border-black">
-                        <Image
-                          src={related.featured_image || "/images/placeholder.svg"}
-                          alt={related.title}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        <BlogCover
+                          title={related.title}
+                          category={related.category}
+                          image={related.featured_image}
+                          showLabel={false}
+                          imageClassName="group-hover:scale-105 transition-transform duration-500"
                         />
                         <span className="absolute top-4 left-4 px-3 py-1 bg-[#FFE66D] text-black text-[10px] font-black uppercase tracking-widest rounded-full border-2 border-black">
                           {related.category}

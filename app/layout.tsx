@@ -1,4 +1,5 @@
 import type React from "react"
+import { ogImages } from "@/lib/seo"
 import type { Metadata } from "next"
 import Script from "next/script"
 
@@ -13,13 +14,20 @@ const onest = Onest({
 })
 
 export const metadata: Metadata = {
-  title: {
-    default: "Digital Mitra — Kerala's #1 Digital Agency for Businesses",
-    template: "%s | Digital Mitra",
-  },
-  description: "Digital Mitra is Kerala's leading digital agency. We provide web development, SEO, digital marketing, AI automation, NFC business cards, and brand identity for businesses in Kochi, Trivandrum, Calicut, Thrissur, and across India.",
+  // No title template: page titles already carry the brand name, and the
+  // previous "%s | Digital Mitra" template produced "… | Digital Mitra | Digital Mitra".
+  title: "Digital Mitra — Technology & Digital Growth Partner, Kerala",
+  description: "Technology and digital growth partner for businesses in Kerala: websites, custom software, CRM and ERP, WhatsApp AI automation and digital marketing.",
   keywords: [
     "Digital Mitra",
+    "website development company in Kerala",
+    "software development company in Kerala",
+    "business automation solutions",
+    "WhatsApp AI automation",
+    "CRM and ERP development",
+    "digital marketing agency in Kerala",
+    "website development in Trivandrum",
+    "website development in Kochi",
     "digital agency Kerala",
     "web development Kerala",
     "web development company Kochi",
@@ -45,15 +53,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://digitalmitra.co",
-    title: "Digital Mitra — Kerala's #1 Digital Agency",
-    description: "Kerala's leading digital agency. Web development, SEO, digital marketing, AI automation & more for businesses in Kochi, Trivandrum, Calicut, Thrissur, and across India.",
+    title: "Digital Mitra — Your Technology & Digital Growth Partner",
+    description: "Websites, custom software, CRM and WhatsApp AI automation for businesses in Kerala and across India. Technology That Moves Your Business Forward.",
     siteName: "Digital Mitra",
-    images: [{ url: "/logos/logo.svg", width: 1200, height: 630, alt: "Digital Mitra - Kerala's Digital Agency" }],
+    images: ogImages("Your Technology & Digital Growth Partner"),
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Mitra — Kerala's #1 Digital Agency",
-    description: "Kerala's leading digital agency. Web development, SEO, digital marketing, AI automation & more.",
+    title: "Digital Mitra — Your Technology & Digital Growth Partner",
+    description: "Websites, custom software, CRM and WhatsApp AI automation for growing businesses.",
+    images: ogImages("Your Technology & Digital Growth Partner"),
     creator: "@digitalmitra",
   },
   icons: {
@@ -74,13 +83,6 @@ export const metadata: Metadata = {
   },
 }
 
-import { RetroChatBot } from "@/components/retro-chat-bot"
-import { Navigation } from "@/components/navigation"
-import { Preloader } from "@/components/preloader"
-import { ContactProvider } from "@/context/contact-context"
-import { SmoothScroll } from "@/components/ui/smooth-scroll"
-import { CookieConsent } from "@/components/cookie-consent"
-import { WhatsAppButton } from "@/components/whatsapp-button"
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -89,7 +91,7 @@ const organizationJsonLd = {
       "@type": ["LocalBusiness", "ProfessionalService"],
       "@id": "https://digitalmitra.co/#organization",
       "name": "Digital Mitra",
-      "description": "Kerala's leading digital agency providing web development, SEO, digital marketing, AI automation, NFC business cards, and brand identity for businesses across India.",
+      "description": "Technology and digital growth partner providing website development, custom software, CRM and ERP development, WhatsApp AI automation, digital marketing and branding for businesses in Kerala and across India.",
       "url": "https://digitalmitra.co",
       "logo": { "@type": "ImageObject", "url": "https://digitalmitra.co/logos/logo.svg" },
       "priceRange": "₹₹",
@@ -97,7 +99,7 @@ const organizationJsonLd = {
       "paymentAccepted": "Cash, Credit Card, UPI, Bank Transfer",
       "telephone": "+91-7907935902",
       "email": "hello@digitalmitra.com",
-      "openingHours": "Mo-Sa 09:00-18:00",
+      "openingHours": "Mo-Sa 11:00-19:00",
       "sameAs": [
         "https://www.instagram.com/digitalmitra",
         "https://www.facebook.com/digitalmitra",
@@ -123,10 +125,11 @@ const organizationJsonLd = {
         "@type": "OfferCatalog",
         "name": "Digital Services for Kerala Businesses",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Development", "url": "https://digitalmitra.co/services/business-websites" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Design & Development", "url": "https://digitalmitra.co/services/business-websites" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development", "url": "https://digitalmitra.co/services/custom-software-development" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digital Marketing", "url": "https://digitalmitra.co/services/seo-local-search" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO Services", "url": "https://digitalmitra.co/services/seo-local-search" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Automation", "url": "https://digitalmitra.co/services/business-automation" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI & Business Automation", "url": "https://digitalmitra.co/services/business-automation" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "NFC Business Cards", "url": "https://digitalmitra.co/services/nfc-business-cards" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brand Identity Design", "url": "https://digitalmitra.co/services/brand-identity" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Company Registration", "url": "https://digitalmitra.co/services/company-registration" } },
@@ -138,7 +141,7 @@ const organizationJsonLd = {
       "@id": "https://digitalmitra.co/#website",
       "url": "https://digitalmitra.co",
       "name": "Digital Mitra",
-      "description": "Kerala's most trusted digital agency",
+      "description": "Technology That Moves Your Business Forward.",
       "publisher": { "@id": "https://digitalmitra.co/#organization" },
     },
   ],
@@ -173,18 +176,7 @@ export default function RootLayout({
         </Script>
         <div className="fixed inset-0 pointer-events-none opacity-[0.015] z-[9999] bg-noise"></div>
 
-        <ContactProvider>
-          <Preloader />
-          <Navigation />
-          <SmoothScroll>
-            <div className="relative z-10">
-              {children}
-            </div>
-          </SmoothScroll>
-          <RetroChatBot />
-          <CookieConsent />
-          <WhatsAppButton />
-        </ContactProvider>
+        {children}
       </body>
     </html>
   )

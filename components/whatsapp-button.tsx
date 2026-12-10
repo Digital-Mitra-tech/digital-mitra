@@ -3,13 +3,31 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { X } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { siteConfig, whatsappLink, whatsappMessages } from "@/lib/site-config"
+import { packageDetails } from "@/lib/data"
+import { servicesData } from "@/lib/services-data"
 
-const WHATSAPP_NUMBER = "917907935902"
-const WHATSAPP_MESSAGE = "Hi Digital Mitra! I'd like to know more about your services."
+/** Pick a WhatsApp opening message that matches the page the visitor is on. */
+function messageForPath(pathname: string) {
+  const [, section, slug] = pathname.split("/")
+  if (section === "packages" && slug) {
+    const pkg = packageDetails.find((p) => p.slug === slug)
+    if (pkg) return whatsappMessages.package(pkg.title)
+  }
+  if (section === "services" && slug) {
+    const service = servicesData.find((s) => s.slug === slug)
+    if (service) return whatsappMessages.service(service.title)
+  }
+  if (section === "portfolio") return whatsappMessages.portfolio
+  if (section === "packages") return whatsappMessages.consultation
+  return whatsappMessages.general
+}
 
 export function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false)
   const [hasShownOnce, setHasShownOnce] = useState(false)
+  const pathname = usePathname() || "/"
 
   useEffect(() => {
     if (hasShownOnce) return
@@ -20,7 +38,7 @@ export function WhatsAppButton() {
     return () => clearTimeout(timer)
   }, [hasShownOnce])
 
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+  const href = whatsappLink(messageForPath(pathname))
 
   return (
     <div className="fixed bottom-6 right-6 z-[9997] flex flex-col items-end gap-3">
@@ -35,8 +53,8 @@ export function WhatsAppButton() {
             <div className="absolute inset-0 bg-black rounded-2xl translate-x-1 translate-y-1" />
             <div className="relative bg-white border-[3px] border-black rounded-2xl px-4 py-3 flex items-center gap-3 shadow-none">
               <div>
-                <p className="font-black text-xs uppercase tracking-widest text-black">Chat with us</p>
-                <p className="text-[10px] text-gray-400 font-bold">We reply within minutes</p>
+                <p className="font-black text-xs uppercase tracking-widest text-black">Talk to our team</p>
+                <p className="text-[10px] text-gray-400 font-bold">{siteConfig.workingHoursShort}</p>
               </div>
               <button
                 onClick={() => setShowTooltip(false)}

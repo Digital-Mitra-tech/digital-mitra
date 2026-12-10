@@ -20,8 +20,8 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Healthcare",
     url: "https://www.mazayadc.com/",
     location: "Kerala, India",
-    description: "Premium dental clinic providing world-class oral care services.",
-    about: "Mazaya Dental Center is a premium dental clinic offering world-class oral care services. We built them a fast, modern website that reflects the clinic's high standards, with online appointment booking and a clean design that builds patient trust from the first visit.",
+    description: "Dental clinic website built to present services clearly and build patient trust.",
+    about: "Mazaya Dental Center is a dental clinic offering a range of oral care services. We built them a fast, modern website that reflects the clinic's high standards, with online appointment booking and a clean design that builds patient trust from the first visit.",
     services: ["Business Website", "Brand Identity", "SEO"],
     seoMeta: {
       title: "Mazaya Dental Center | Portfolio | Digital Mitra",
@@ -62,12 +62,12 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Travel",
     url: "https://www.maptheworld.in/",
     location: "Kochi, Kerala",
-    description: "Kerala's premier travel & tourism experts.",
-    about: "Map The World is one of Kerala's leading travel and tourism companies. We built them a visually rich website designed to inspire wanderlust, with destination pages, package listings, and a seamless inquiry flow to convert visitors into customers.",
+    description: "Travel and tourism company based in Kochi.",
+    about: "Map The World is a Kochi-based travel and tourism company. We built them a visually rich website designed to inspire wanderlust, with destination pages, package listings, and a seamless inquiry flow to convert visitors into customers.",
     services: ["Business Website", "SEO", "Digital Marketing"],
     seoMeta: {
       title: "Map The World | Portfolio | Digital Mitra",
-      description: "How Digital Mitra built a travel-inspiring website and digital marketing strategy for Map The World, Kerala's premier travel company.",
+      description: "How Digital Mitra built a travel-inspiring website and digital marketing strategy for Map The World, a travel company in Kochi.",
     },
   },
   {
@@ -123,7 +123,7 @@ export const portfolioProjects: PortfolioProject[] = [
     services: ["Business Website", "SEO", "Digital Marketing"],
     seoMeta: {
       title: "Guideline Edu | Portfolio | Digital Mitra",
-      description: "How Digital Mitra built the website and SEO strategy for Guideline Edu, a leading educational consultancy in Kerala.",
+      description: "How Digital Mitra built the website and SEO strategy for Guideline Edu, an educational consultancy in Kerala.",
     },
   },
   {
@@ -193,7 +193,7 @@ export const portfolioProjects: PortfolioProject[] = [
     services: ["Business Website", "SEO", "Digital Marketing"],
     seoMeta: {
       title: "Map My Property | Portfolio | Digital Mitra",
-      description: "How Digital Mitra built a property listing platform and SEO strategy for Map My Property, a leading real estate company.",
+      description: "How Digital Mitra built a property listing platform and SEO strategy for Map My Property, a real estate company.",
     },
   },
   {

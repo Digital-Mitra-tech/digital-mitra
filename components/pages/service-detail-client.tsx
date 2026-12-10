@@ -5,8 +5,12 @@ import { Button } from "@/components/ui/button"
 import { Footer } from "@/components/footer"
 import { useContact } from "@/context/contact-context"
 import { ServiceItem } from "@/lib/services-data"
+import { whatsappLink, whatsappMessages } from "@/lib/site-config"
 import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 import { motion } from "framer-motion"
+import Link from "next/link"
+import { WhatsAppAiPlans } from "@/components/whatsapp-ai-plans"
+import { pricingTerms } from "@/lib/data"
 
 interface ServiceDetailClientProps {
     service: ServiceItem
@@ -58,13 +62,23 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                                         {service.description}
                                     </p>
                                     
-                                    <Button 
-                                        onClick={openContactPopup}
-                                        className="bg-black text-white hover:bg-gray-900 py-6 px-10 text-xl font-black rounded-xl border-[3px] border-black shadow-[6px_6px_0px_0px_rgba(92,130,163,1)] hover:translate-y-1 hover:shadow-none transition-all h-auto"
-                                    >
-                                        GET STARTED
-                                        <ArrowRight className="w-6 h-6 ml-3" />
-                                    </Button>
+                                    <div className="flex flex-col sm:flex-row gap-4">
+                                        <Button 
+                                            onClick={openContactPopup}
+                                            className="bg-black text-white hover:bg-gray-900 py-6 px-8 text-lg font-black rounded-xl border-[3px] border-black shadow-[6px_6px_0px_0px_rgba(92,130,163,1)] hover:translate-y-1 hover:shadow-none transition-all h-auto"
+                                        >
+                                            DISCUSS YOUR PROJECT
+                                            <ArrowRight className="w-6 h-6 ml-3" />
+                                        </Button>
+                                        <a
+                                            href={whatsappLink(whatsappMessages.service(service.title))}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center justify-center bg-white text-black py-4 px-8 text-lg font-black rounded-xl border-[3px] border-black hover:bg-[#F5F5F5] transition-colors"
+                                        >
+                                            TALK ON WHATSAPP
+                                        </a>
+                                    </div>
                                 </motion.div>
 
                                 <motion.div
@@ -77,10 +91,52 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                                     <div className="absolute -top-8 -right-8 w-32 h-32 bg-[#FFE66D] border-[3px] border-black rounded-2xl -rotate-12 z-0"></div>
                                     <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-[#FF6B6B] border-[3px] border-black rounded-full z-0"></div>
                                     
-                                    <div className="relative z-10 bg-white border-[5px] border-black rounded-[2.5rem] p-12 shadow-[15px_15px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center aspect-square overflow-hidden">
-                                        <div className="absolute inset-0 bg-[#5C82A3]/5 opacity-50"></div>
-                                        <Icon className="w-24 h-24 md:w-32 md:h-32 text-black relative z-10" />
-                                    </div>
+                                    {service.pricing && service.pricing.length > 0 ? (
+                                        <div className="relative z-10 bg-white border-[5px] border-black rounded-[2.5rem] p-6 md:p-10 shadow-[15px_15px_0px_0px_rgba(0,0,0,1)]">
+                                            <div className="flex items-center gap-4 mb-6">
+                                                <div className="w-14 h-14 shrink-0 bg-[#FFE66D] border-[3px] border-black rounded-2xl flex items-center justify-center">
+                                                    <Icon className="w-7 h-7 text-black" aria-hidden="true" />
+                                                </div>
+                                                <div>
+                                                    <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight leading-none">Starting Prices</h2>
+                                                    <p className="text-xs font-bold text-gray-500 mt-1">{pricingTerms.gst} {pricingTerms.payment}</p>
+                                                </div>
+                                            </div>
+                                            <ul className="divide-y-2 divide-black/10 border-t-2 border-b-2 border-black/10">
+                                                {service.pricing.map((item) => {
+                                                    const content = (
+                                                        <>
+                                                            <span className="min-w-0">
+                                                                <span className="block font-black text-sm md:text-base tracking-tight">{item.name}</span>
+                                                                <span className="block text-xs font-medium text-gray-600 leading-snug mt-0.5">{item.note}</span>
+                                                            </span>
+                                                            <span className="shrink-0 font-black text-lg md:text-xl text-[#41698C] tracking-tight whitespace-nowrap">{item.price}</span>
+                                                        </>
+                                                    )
+                                                    const rowClass = "flex items-start justify-between gap-4 py-4"
+                                                    return (
+                                                        <li key={item.name}>
+                                                            {item.href ? (
+                                                                item.href.startsWith("#") ? (
+                                                                    <a href={item.href} className={`${rowClass} hover:bg-[#F5F5F5] -mx-2 px-2 rounded-lg`}>{content}</a>
+                                                                ) : (
+                                                                    <Link href={item.href} className={`${rowClass} hover:bg-[#F5F5F5] -mx-2 px-2 rounded-lg`}>{content}</Link>
+                                                                )
+                                                            ) : (
+                                                                <div className={rowClass}>{content}</div>
+                                                            )}
+                                                        </li>
+                                                    )
+                                                })}
+                                            </ul>
+                                            <p className="mt-5 text-[11px] font-medium text-gray-600 leading-snug">{pricingTerms.startingPrices}</p>
+                                        </div>
+                                    ) : (
+                                        <div className="relative z-10 bg-white border-[5px] border-black rounded-[2.5rem] p-12 shadow-[15px_15px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center aspect-square overflow-hidden">
+                                            <div className="absolute inset-0 bg-[#5C82A3]/5 opacity-50"></div>
+                                            <Icon className="w-24 h-24 md:w-32 md:h-32 text-black relative z-10" />
+                                        </div>
+                                    )}
                                 </motion.div>
                             </div>
 
@@ -117,6 +173,12 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                                 </div>
                             </div>
 
+                            {service.showWhatsAppAiPlans && (
+                                <div className="mb-24">
+                                    <WhatsAppAiPlans />
+                                </div>
+                            )}
+
                             {/* Bottom CTA */}
                             <motion.div 
                                 initial={{ opacity: 0, y: 50 }}
@@ -137,13 +199,13 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                                             TOGETHER.
                                         </h2>
                                         <p className="text-lg md:text-xl text-white font-bold mb-10 max-w-xl mx-auto opacity-90">
-                                            Trusted by 500+ Indian businesses for high-end digital transformation.
+                                            Tell us about your requirements and we will recommend an appropriate solution.
                                         </p>
                                         <Button 
                                             onClick={openContactPopup}
                                             className="bg-white text-black hover:bg-[#F5F5F5] py-6 px-12 text-2xl font-black rounded-[1.5rem] border-[3px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all h-auto"
                                         >
-                                            REACH OUT
+                                            BOOK A FREE CONSULTATION
                                         </Button>
                                     </div>
                                 </div>

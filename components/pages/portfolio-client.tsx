@@ -47,7 +47,7 @@ export function PortfolioClient() {
           animate={{ opacity: 1, y: 0 }}
           className="inline-block px-4 py-1.5 bg-[#FFE66D] text-black text-[10px] font-black uppercase tracking-widest rounded-full border-2 border-black"
         >
-          Our Masterpieces
+          Our Work
         </motion.span>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -56,7 +56,7 @@ export function PortfolioClient() {
           className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] uppercase"
         >
           REAL PROJECTS. <br />
-          <span className="text-[#5C82A3]">REAL IMPACT.</span>
+          <span className="text-[#5C82A3]">LIVE WEBSITES.</span>
         </motion.h1>
       </div>
 

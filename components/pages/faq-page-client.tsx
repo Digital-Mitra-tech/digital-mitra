@@ -1,7 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { FaqList } from "@/components/faq-list"
+import { siteConfig, whatsappLink, whatsappMessages } from "@/lib/site-config"
 import { Footer } from "@/components/footer"
 import { Breadcrumbs } from "@/components/ui/breadcrumbs"
 import { useContact } from "@/context/contact-context"
@@ -53,28 +54,7 @@ export function FaqPageClient({ faqs }: { faqs: Faq[] }) {
             </motion.div>
 
             {/* Accordion */}
-            <Accordion type="single" collapsible className="w-full space-y-4">
-              {faqs.map((faq, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.04 }}
-                >
-                  <AccordionItem
-                    value={`item-${index}`}
-                    className="border-[3px] border-black rounded-2xl bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1.5 hover:translate-y-1.5 transition-all overflow-hidden"
-                  >
-                    <AccordionTrigger className="text-base md:text-lg font-black text-black hover:no-underline px-6 py-6 uppercase tracking-tight text-left">
-                      {faq.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-gray-600 font-bold text-sm md:text-base px-6 pb-6 leading-relaxed border-t-2 border-black/5 pt-4">
-                      {faq.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                </motion.div>
-              ))}
-            </Accordion>
+            <FaqList faqs={faqs} groupName="faq-page" />
 
             {/* Bottom CTA */}
             <motion.div
@@ -89,14 +69,24 @@ export function FaqPageClient({ faqs }: { faqs: Faq[] }) {
                   Still have questions?
                 </h2>
                 <p className="text-gray-700 font-bold mb-8 max-w-md mx-auto text-sm leading-snug">
-                  Our team is happy to walk you through anything. Get in touch and we will respond within 24 hours.
+                  Our team is happy to walk you through anything. Reach us on WhatsApp or through the consultation form ({siteConfig.workingHours}).
                 </p>
-                <button
-                  onClick={openContactPopup}
-                  className="inline-flex items-center gap-2 bg-black text-white px-10 py-4 rounded-xl border-[3px] border-black font-black text-sm uppercase tracking-widest shadow-[6px_6px_0px_0px_rgba(0,0,0,0.2)] hover:translate-y-1 hover:shadow-none transition-all"
-                >
-                  Contact Us
-                </button>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <button
+                    onClick={openContactPopup}
+                    className="inline-flex items-center justify-center gap-2 bg-black text-white px-8 py-4 rounded-xl border-[3px] border-black font-black text-sm uppercase tracking-widest shadow-[6px_6px_0px_0px_rgba(0,0,0,0.2)] hover:translate-y-1 hover:shadow-none transition-all"
+                  >
+                    Book a Free Consultation
+                  </button>
+                  <a
+                    href={whatsappLink(whatsappMessages.consultation)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-black px-8 py-4 rounded-xl border-[3px] border-black font-black text-sm uppercase tracking-widest shadow-[6px_6px_0px_0px_rgba(0,0,0,0.2)] hover:translate-y-1 hover:shadow-none transition-all"
+                  >
+                    Talk to Our Team
+                  </a>
+                </div>
               </div>
             </motion.div>
           </div>

@@ -2,9 +2,10 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, Send, Mail, User, MessageSquare, Phone } from "lucide-react"
+import { X, Send, Mail, User, MessageSquare, Phone, Clock, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase/client"
+import { siteConfig, whatsappLink, whatsappMessages } from "@/lib/site-config"
 
 interface ContactPopupProps {
     isOpen: boolean
@@ -19,6 +20,12 @@ export function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
     })
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [submitted, setSubmitted] = useState(false)
+
+    const handleClose = () => {
+        setSubmitted(false)
+        onClose()
+    }
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -33,12 +40,12 @@ export function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
         setIsSubmitting(false)
 
         if (dbError) {
-            setError("Something went wrong. Please email us at hello@digitalmitra.com")
+            setError(`Something went wrong. Please reach us on WhatsApp or call ${siteConfig.phoneDisplay}.`)
             return
         }
 
         setFormData({ name: "", email: "", message: "" })
-        onClose()
+        setSubmitted(true)
     }
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -57,7 +64,7 @@ export function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        onClick={onClose}
+                        onClick={handleClose}
                         className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
                     />
 
@@ -72,7 +79,8 @@ export function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
                         <div className="bg-white rounded-2xl border-[3px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8 relative">
                             {/* Close Button */}
                             <button
-                                onClick={onClose}
+                                onClick={handleClose}
+                                aria-label="Close"
                                 className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors"
                             >
                                 <X className="w-5 h-5" />
@@ -80,32 +88,65 @@ export function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
 
                             {/* Header */}
                             <div className="mb-6">
-                                <h2 className="text-3xl font-bold mb-2">Get in Touch</h2>
+                                <h2 className="text-3xl font-bold mb-2">Book a Free Consultation</h2>
                                 <p className="text-gray-600 font-medium mb-4">
-                                    Have a question? We'd love to hear from you.
+                                    Tell us about your business and what you want to achieve. We will recommend an appropriate solution.
                                 </p>
 
                                 <div className="flex flex-col gap-2">
                                     <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
                                         <div className="w-8 h-8 rounded-lg bg-[#5C82A3]/10 flex items-center justify-center text-[#5C82A3]">
-                                            <Mail className="w-4 h-4" />
-                                        </div>
-                                        <a href="mailto:hello@digitalmitra.com" className="hover:text-[#5C82A3] transition-colors">
-                                            hello@digitalmitra.com
-                                        </a>
-                                    </div>
-                                    <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
-                                        <div className="w-8 h-8 rounded-lg bg-[#5C82A3]/10 flex items-center justify-center text-[#5C82A3]">
                                             <Phone className="w-4 h-4" />
                                         </div>
-                                        <a href="tel:+917907935902" className="hover:text-[#5C82A3] transition-colors">
-                                            +91-7907935902
+                                        <a href={siteConfig.phoneHref} className="hover:text-[#5C82A3] transition-colors">
+                                            {siteConfig.phoneDisplay}
                                         </a>
+                                        <span className="text-gray-300">·</span>
+                                        <a
+                                            href={whatsappLink(whatsappMessages.consultation)}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="font-bold text-[#128C7E] hover:underline"
+                                        >
+                                            WhatsApp
+                                        </a>
+                                    </div>
+                                    {siteConfig.email && (
+                                        <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                                            <div className="w-8 h-8 rounded-lg bg-[#5C82A3]/10 flex items-center justify-center text-[#5C82A3]">
+                                                <Mail className="w-4 h-4" />
+                                            </div>
+                                            <a href={`mailto:${siteConfig.email}`} className="hover:text-[#5C82A3] transition-colors">
+                                                {siteConfig.email}
+                                            </a>
+                                        </div>
+                                    )}
+                                    <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                                        <div className="w-8 h-8 rounded-lg bg-[#5C82A3]/10 flex items-center justify-center text-[#5C82A3]">
+                                            <Clock className="w-4 h-4" />
+                                        </div>
+                                        {siteConfig.workingHours}
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Form */}
+                            {submitted ? (
+                                <div className="text-center py-6 space-y-4" role="status">
+                                    <CheckCircle2 className="w-12 h-12 mx-auto text-[#5C82A3]" />
+                                    <p className="text-lg font-bold">Thank you. Your message has been received.</p>
+                                    <p className="text-sm text-gray-600 font-medium">
+                                        Our team will get back to you during working hours ({siteConfig.workingHoursShort}).
+                                    </p>
+                                    <Button
+                                        type="button"
+                                        onClick={handleClose}
+                                        className="bg-black text-white hover:bg-gray-800 px-8 py-5 font-bold border-[3px] border-black rounded-lg"
+                                    >
+                                        Close
+                                    </Button>
+                                </div>
+                            ) : (
+                            /* Form */
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 {error && (
                                     <p className="text-sm text-red-600 font-medium bg-red-50 border border-red-200 rounded-lg px-4 py-3">{error}</p>
@@ -165,7 +206,7 @@ export function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
                                             required
                                             rows={4}
                                             className="w-full pl-11 pr-4 py-3 border-2 border-black rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-[#5C82A3] transition-all resize-none"
-                                            placeholder="Tell us about your project..."
+                                            placeholder="Your business, what you need, and any timelines..."
                                         />
                                     </div>
                                 </div>
@@ -186,6 +227,7 @@ export function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
                                     )}
                                 </Button>
                             </form>
+                            )}
                         </div>
                     </motion.div>
                 </>

@@ -10,7 +10,8 @@ const MenuIcon = ({ toggle, open }: Props) => {
         <button
             onClick={toggle}
             className="md:hidden relative flex flex-col justify-center items-center w-[35px] h-[25px] cursor-pointer z-10 pr-5"
-            aria-label="Menu Button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
         >
             <motion.span
                 initial={false}

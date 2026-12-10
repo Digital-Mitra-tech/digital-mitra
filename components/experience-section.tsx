@@ -11,7 +11,7 @@ export function ExperienceSection() {
   const experiences = [
     {
       period: "2023 - Present",
-      title: "500+ Businesses",
+      title: "Businesses Across Industries",
       description: "Scaling digital operations across India.",
       color: "#5C82A3"
     },
@@ -58,7 +58,7 @@ export function ExperienceSection() {
             </h2>
             
             <p className="text-gray-400 text-lg md:text-xl font-bold leading-tight mb-8">
-              From a vision to empower Bharat, to serving over 500 businesses. We build the infrastructure that drives success.
+              From websites to custom software and automation, we build the technology that helps businesses grow.
             </p>
 
             <div className="relative group w-fit">

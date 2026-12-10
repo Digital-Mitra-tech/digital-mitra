@@ -3,24 +3,23 @@
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { usePathname } from "next/navigation"
 
 export function Preloader() {
     const [isLoading, setIsLoading] = useState(true)
-    const pathname = usePathname()
 
     useEffect(() => {
-        // Simulate loading time or wait for window load
-        const timer = setTimeout(() => {
-            setIsLoading(false)
-        }, 2000)
+        // Show the intro only briefly, and only once per browser session, so it
+        // never holds back the page (it used to block every first view for 2.5s).
+        let seen = false
+        try {
+            seen = sessionStorage.getItem("dm-preloaded") === "1"
+            sessionStorage.setItem("dm-preloaded", "1")
+        } catch {}
+        const timer = setTimeout(() => setIsLoading(false), seen ? 0 : 600)
 
         return () => clearTimeout(timer)
     }, [])
 
-    if (pathname.startsWith("/digitalmitra-dash") || pathname.startsWith("/login")) {
-        return null
-    }
 
     return (
         <AnimatePresence>
@@ -28,7 +27,8 @@ export function Preloader() {
                 <motion.div
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    aria-hidden="true"
                     className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#F5F5F5]"
                 >
                     <div className="relative flex flex-col items-center">
@@ -59,21 +59,21 @@ export function Preloader() {
                             </motion.div>
                         </motion.div>
 
-                        <motion.h1
+                        <motion.p
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.3, duration: 0.5 }}
                             className="mt-8 text-2xl font-bold tracking-wider"
                         >
                             DIGITAL MITRA
-                        </motion.h1>
+                        </motion.p>
 
                         {/* Loading Bar */}
                         <div className="mt-8 w-48 h-2 bg-gray-200 rounded-full overflow-hidden border-2 border-black">
                             <motion.div
                                 initial={{ width: "0%" }}
                                 animate={{ width: "100%" }}
-                                transition={{ duration: 1.8, ease: "easeInOut" }}
+                                transition={{ duration: 0.6, ease: "easeInOut" }}
                                 className="h-full bg-[#5C82A3]"
                             />
                         </div>

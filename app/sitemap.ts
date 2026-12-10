@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { packageDetails } from "@/lib/data";
+import { packageDetails, supportPlanDetails } from "@/lib/data";
 import { servicesData } from "@/lib/services-data";
 import { portfolioProjects } from "@/lib/portfolio-data";
 import { createClient } from "@/lib/supabase/server";
@@ -41,6 +41,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  const supportRoutes = supportPlanDetails.map((plan) => ({
+    url: `${baseUrl}/support/${plan.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   // Blog posts from Supabase
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
@@ -70,5 +77,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...packageRoutes, ...portfolioRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...packageRoutes, ...supportRoutes, ...portfolioRoutes, ...blogRoutes];
 }

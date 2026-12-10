@@ -46,7 +46,7 @@ export function NewsletterSignup() {
         </h3>
 
         <p className="text-black font-bold text-xs uppercase tracking-tight mb-8 max-w-md">
-          Join 500+ Indian businesses getting our exclusive digital growth playbooks every week.
+          Practical guides on websites, automation and digital growth for business owners.
         </p>
 
         {status === "success" ? (
