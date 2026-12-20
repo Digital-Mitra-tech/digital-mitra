@@ -8,6 +8,7 @@ import { portfolioProjects } from "@/lib/portfolio-data"
 
 const categories = [
   "All",
+  "Legal",
   "Healthcare",
   "Wellness",
   "Travel",
@@ -22,6 +23,7 @@ const categories = [
   "Industrial",
   "Tech",
   "Construction",
+  "Non-Profit",
 ]
 
 export function PortfolioClient() {
