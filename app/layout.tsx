@@ -107,8 +107,10 @@ const organizationJsonLd = {
       ],
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Kochi",
-        "addressRegion": "Kerala",
+        "streetAddress": "Kenton Towers, 5A, CV Raman Pillai Rd, DPI, Vazhuthacaud",
+        "addressLocality": "Thiruvananthapuram",
+        "addressRegion": "Keralam",
+        "postalCode": "695014",
         "addressCountry": "IN",
       },
       "areaServed": [

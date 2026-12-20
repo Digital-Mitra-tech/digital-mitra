@@ -30,7 +30,7 @@ export const siteConfig = {
 
   // ---- Placeholders: these stay unpublished until they are filled in ----
   /** e.g. "Building name, Street, Kochi, Kerala 682001" */
-  officeAddress: null as string | null,
+  officeAddress: "Kenton Towers, 5A, CV Raman Pillai Rd, DPI, Vazhuthacaud, Thiruvananthapuram, Keralam 695014" as string | null,
   /** Company story paragraph(s) for the About page */
   companyStory: null as string | null,
   founder: {
